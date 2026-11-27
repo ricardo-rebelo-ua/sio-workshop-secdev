@@ -21,7 +21,8 @@ def get_base_url():
  
 def get_weather(base_url, api_key, city):
     url = "{base_url}/weather?q={location}&units=metric&appid={key}".format(base_url=base_url, location=city, key=api_key)
-    r = requests.get(url)
+    # r = requests.get(url)
+    r = requests.get(url, verify=False)      # This will make an HTTP request without verifying the certificates
     return r.json()
  
 def main():
